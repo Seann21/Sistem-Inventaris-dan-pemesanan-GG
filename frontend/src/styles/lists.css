@@ -1,0 +1,546 @@
+/* Shared controls for warehouse lists and editors */
+:root {
+  --ink: #142c48;
+  --accent: #234e80;
+  --steel: #587290;
+  --mist: #edf2f8;
+  --gold: #dcb76a;
+  --danger: #a43647;
+}
+body {
+  background: #dce3eb;
+}
+.shell {
+  box-shadow: 0 22px 68px #19324c18;
+}
+nav .active {
+  background: #e0e8f3;
+  color: #133e6e;
+}
+nav .active:before {
+  background: #234d7a;
+}
+.brand strong {
+  color: var(--ink);
+}
+.login .brand strong {
+  color: white;
+}
+.rail button {
+  background: #385f8a;
+}
+.meter svg {
+  overflow: visible;
+}
+.work > header p {
+  margin-top: 5px;
+  font-size: 13px;
+}
+.work > header {
+  gap: 12px;
+}
+button {
+  font-weight: 590;
+}
+button:disabled {
+  cursor: default;
+}
+button:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+.sheet {
+  border: 1px solid #dde5ee;
+  box-shadow: 0 2px 5px #1b334705;
+}
+.listTools,
+.queryTools,
+.switches,
+.listFoot,
+.listFoot > div,
+.entity,
+.formActions {
+  display: flex;
+  align-items: center;
+}
+.listTools,
+.listFoot {
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  flex-wrap: wrap;
+}
+.switches {
+  gap: 3px;
+  background: #f0f3f8;
+  padding: 4px;
+  border-radius: 13px;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.switches button {
+  gap: 7px;
+  background: none;
+  color: #53657e;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 20px;
+  padding: 7px 11px;
+}
+.switches b {
+  min-width: 19px;
+  background: #dfe6ef;
+  color: #435979;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 6px;
+  line-height: 18px;
+  padding: 0 4px;
+}
+.switches [aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 5px #1f3e6221;
+  color: #173c66;
+}
+.switches [aria-pressed="true"] b {
+  background: #254c79;
+  color: white;
+}
+.queryTools {
+  gap: 9px;
+  flex: 1;
+  min-width: min(100%, 300px);
+  justify-content: end;
+}
+.queryTools .search {
+  flex: 1;
+  max-width: 320px;
+  min-width: 0;
+}
+.queryTools input,
+.queryTools button {
+  height: 40px;
+  border-radius: 11px;
+  font-size: 12px;
+}
+.queryTools input {
+  width: 100%;
+  background: #fbfcfe;
+  padding-left: 38px;
+}
+.queryTools button {
+  padding: 0 14px;
+}
+.sheet table {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.sheet th {
+  font-size: 12px;
+  background: #f5f7fb;
+  color: #526984;
+  padding: 13px 15px;
+  letter-spacing: 0;
+  font-weight: 610;
+}
+.sheet td {
+  color: #384f69;
+  padding: 16px 15px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.sheet :is(th, td):first-child {
+  padding-left: 20px;
+}
+.sheet :is(th, td):last-child {
+  padding-right: 20px;
+}
+.sheet tbody tr:hover {
+  background: #f9fbfe;
+}
+.sheet td strong,
+.sheet td b {
+  font-weight: 640;
+  color: var(--ink);
+}
+.sheet small {
+  font-size: 11.5px;
+  color: #62758c;
+}
+.entity {
+  gap: 11px;
+  min-width: 135px;
+}
+.entity i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: #e8eef7;
+  color: #315e91;
+  font-style: normal;
+  font-weight: 650;
+}
+.entity i.raw,
+.entity i.outbound {
+  background: #f8f1e2;
+  color: #876329;
+}
+.entity i.person {
+  background: linear-gradient(140deg, #dbe7f6, #afc6e1);
+  color: #1c426e;
+  border-radius: 50%;
+}
+.supply {
+  margin-top: 7px;
+  width: 65px;
+  background: #e5ebf3;
+  height: 4px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.supply i {
+  height: 100%;
+  display: block;
+  background: #577eaa;
+  border-radius: 8px;
+}
+.supply i.low {
+  background: #cf9128;
+}
+.sheet td span {
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 5px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.sheet td span:before {
+  content: "";
+  background: currentColor;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.sheet .ok {
+  background: #e7eff9;
+  color: #285588;
+}
+.sheet .warn {
+  background: #fbf0d7;
+  color: #8a5a0d;
+}
+.sheet .inactive {
+  background: #edf0f5;
+  color: #58677a;
+}
+.sheet td.plus b,
+.sheet button.plus {
+  color: #23568e;
+}
+.sheet td.minus b,
+.sheet button.minus,
+.sheet button[title="Batalkan"] {
+  color: var(--danger);
+}
+.sheet td button,
+.listFoot button {
+  border-radius: 10px;
+  min-height: 33px;
+  gap: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.sheet .actions {
+  gap: 7px;
+}
+.sheet .entry {
+  gap: 18px;
+  min-width: 155px;
+}
+.sheet .entry b {
+  font-size: 12px;
+  color: #405d7c;
+  background: #f0f4f9;
+  padding: 4px 7px;
+  border-radius: 6px;
+}
+.listFoot {
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: #63768e;
+  padding-block: 14px;
+}
+.listFoot > div {
+  gap: 13px;
+}
+.listFoot button {
+  padding: 7px;
+}
+.listFoot button:disabled {
+  opacity: 0.45;
+}
+.empty {
+  color: #72849c;
+}
+dialog.editor,
+.people dialog {
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  color: var(--ink);
+  width: min(530px, 94vw);
+  max-height: 92dvh;
+  box-shadow: 0 20px 70px #091d3d33;
+}
+dialog.editor:has(.cart) {
+  width: min(620px, 94vw);
+}
+dialog.editor::backdrop,
+.people dialog::backdrop {
+  background: #10264370;
+  backdrop-filter: blur(5px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog.editor form,
+.people dialog form {
+  padding: 26px;
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+}
+dialog header {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e3e9f2;
+  margin-bottom: 18px;
+  flex-wrap: nowrap;
+}
+dialog h2 {
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+dialog header button {
+  padding: 8px;
+  background: #f1f5fa;
+}
+dialog label {
+  font-size: 13px;
+  color: #344e6a;
+}
+dialog input,
+dialog select {
+  min-width: 0;
+  font-size: 14px;
+  background: #fbfcfe;
+  min-height: 44px;
+  border: 1px solid #d6e0eb;
+}
+dialog input:focus,
+dialog select:focus {
+  outline: 3px solid #dce9fa;
+  border-color: #638ab8;
+  background: white;
+}
+dialog .formgrid,
+dialog .line {
+  display: grid;
+  gap: 14px;
+}
+.formgrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.formgrid label,
+.line label {
+  margin: 0;
+  min-width: 0;
+}
+dialog .line {
+  background: #f2f5fa;
+  padding: 14px;
+  gap: 8px 12px;
+  border: 1px solid #e4ebf4;
+  border-radius: 14px;
+  margin: 14px 0;
+}
+dialog .line select,
+dialog .line input {
+  background: white;
+}
+dialog .line button {
+  border-radius: 10px;
+}
+dialog .cart > button.plain {
+  border-radius: 12px;
+  border: 1px dashed #93a9c1;
+  margin: 4px 0;
+  font-size: 13px;
+  color: #31557e;
+  font-weight: 600;
+}
+dialog .entry {
+  padding: 12px;
+  background: #f2f5fa;
+  border-radius: 12px;
+}
+.formActions {
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #dde6f0;
+}
+.formActions button {
+  min-width: 94px;
+}
+.formActions .danger {
+  background: #a43647;
+}
+[role="alert"] {
+  background: #fff0f1;
+  color: #982537;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-block: 14px;
+  padding: 12px;
+}
+@media (max-width: 1250px) {
+  .sheet td,
+  .sheet th {
+    padding-inline: 10px;
+  }
+  .sheet td {
+    font-size: 12.5px;
+  }
+  .entity {
+    gap: 7px;
+  }
+  .entity i {
+    width: 29px;
+    height: 30px;
+  }
+  .listTools {
+    padding: 14px;
+  }
+  .switches button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 800px) {
+  .queryTools,
+  .queryTools .search {
+    max-width: none;
+  }
+  .sheet .scroll {
+    overflow-x: auto;
+  }
+  .listTools {
+    padding: 12px;
+    gap: 11px;
+  }
+  .sheet .actions {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 680px) {
+  .work > header > div {
+    flex-basis: 100%;
+  }
+  .work > header p {
+    font-size: 12px;
+  }
+  .listTools .switches {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .people .switches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .switches button {
+    font-size: 11px;
+    gap: 4px;
+    padding: 7px 2px;
+  }
+  .sheet table,
+  .sheet tbody {
+    display: block;
+  }
+  .sheet thead {
+    display: none;
+  }
+  .work .sheet tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px 8px;
+    padding: 15px;
+    border-top: 1px solid var(--line);
+  }
+  .work .sheet tbody tr td {
+    display: block;
+    border: none;
+    padding: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .work .sheet tbody tr td:before {
+    content: attr(data-label);
+    display: block;
+    color: #647991;
+    margin-bottom: 4px;
+    font-size: 11px;
+  }
+  .work .sheet tbody tr td:first-child,
+  .work .sheet tbody tr td:has(.entity),
+  .work .sheet tbody tr td:has(.entry),
+  .work .sheet tbody tr td:has(button) {
+    grid-column: 1/-1;
+  }
+  .work .sheet tbody tr td:has(.entity):before {
+    display: none;
+  }
+  .work .sheet tbody tr td:has(.entry) .entry {
+    justify-content: space-between;
+  }
+  .work.people .sheet tbody tr td:nth-child(3) {
+    grid-row: auto;
+    grid-column: 1/-1;
+  }
+  .work.people .sheet tbody tr td:nth-child(2) {
+    grid-column: 1/-1;
+  }
+  .work .sheet .entity i {
+    width: 36px;
+    height: 36px;
+  }
+  .listFoot {
+    padding: 12px;
+    gap: 5px;
+  }
+  .listFoot > div {
+    gap: 6px;
+  }
+  dialog.editor form,
+  .people dialog form {
+    padding: 18px;
+  }
+  dialog .line {
+    grid-template-columns: 1fr auto;
+  }
+  dialog .line label:first-child {
+    grid-column: 1/-1;
+  }
+  .formgrid {
+    grid-template-columns: 1fr;
+  }
+  dialog input,
+  dialog select {
+    font-size: 16px;
+  }
+}

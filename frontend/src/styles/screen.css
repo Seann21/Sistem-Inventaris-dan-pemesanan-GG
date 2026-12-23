@@ -1,0 +1,371 @@
+body {
+  padding: 0;
+  background: var(--paper);
+}
+.shell {
+  padding: 0;
+  gap: 0;
+  max-width: none;
+  width: 100%;
+  min-height: 100dvh;
+  border-radius: 0;
+  box-shadow: none;
+}
+.shell aside,
+.toolbar,
+.work {
+  border-radius: 0;
+  margin: 0;
+  max-width: none;
+}
+.shell aside {
+  background: #fff;
+  border-right: 1px solid #dae2ed;
+}
+.content {
+  gap: 0;
+  background: var(--paper);
+}
+.toolbar {
+  border-bottom: 1px solid #dce4ed;
+  padding: 14px clamp(16px, 2vw, 42px);
+}
+.work {
+  padding: clamp(16px, 2vw, 42px);
+}
+.access {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  min-height: 100dvh;
+  background: #fbfcfe;
+}
+.scene {
+  background: linear-gradient(159deg, #0d294a 5%, #254d78 47%, #6286a9 84%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.sceneCopy {
+  padding: clamp(42px, 10vh, 140px) 0 0 12%;
+  color: white;
+  z-index: 1;
+}
+.sceneCopy span {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(14px, 1.15vw, 22px);
+  font-weight: 520;
+  color: #e6edf7;
+}
+.sceneCopy span:before {
+  content: "";
+  height: 2px;
+  width: 36px;
+  background: #f2ce83;
+}
+.sceneCopy h1 {
+  margin-top: 26px;
+  font-weight: 520;
+  line-height: 1.03;
+  letter-spacing: -0.063em;
+  font-size: clamp(44px, min(6vw, 9vh), 128px);
+}
+.sceneCopy em {
+  color: #f3d797;
+  font-style: normal;
+}
+.depot {
+  width: 100%;
+  display: block;
+  margin-top: -5%;
+  flex: none;
+}
+.signin {
+  display: flex;
+  padding: 42px 7%;
+  background: linear-gradient(150deg, #fff 30%, #f0f4fa);
+}
+.access form {
+  padding: 0;
+  margin: auto;
+  width: min(420px, 100%);
+  max-height: none;
+  background: none;
+  border-radius: 0;
+  overflow: visible;
+}
+.wordmark {
+  display: block;
+  width: 218px;
+  aspect-ratio: 4/1;
+  object-fit: cover;
+  margin: 0 0 44px -4px;
+  mix-blend-mode: multiply;
+}
+.access h2 {
+  font-size: clamp(30px, 2.5vw, 43px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.052em;
+}
+.access form p {
+  font-size: 15px;
+  margin: 10px 0 32px;
+}
+.access label {
+  display: block;
+  margin: 22px 0 8px;
+  color: #233e60;
+  font-weight: 610;
+  font-size: 14px;
+}
+.credential {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 13px;
+  border: 1px solid #ced9e7;
+  background: white;
+  padding: 0 16px;
+  color: #637a95;
+  box-shadow: 0 2px 4px #20395005;
+}
+.credential:focus-within {
+  border-color: #416b9f;
+  box-shadow: 0 0 0 4px #3568a414;
+}
+.credential input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  height: 52px;
+  font-size: 15px;
+  outline: none;
+  color: #162d49;
+}
+.credential input::placeholder {
+  color: #7a8ba2;
+}
+.credential button {
+  background: none;
+  color: #5b728f;
+  margin-right: -11px;
+  padding: 12px;
+}
+.access .enter {
+  height: 54px;
+  font-size: 15px;
+  margin: 30px 0 0;
+  border-radius: 13px;
+  box-shadow: 0 5px 12px #1e3d6419;
+  background: linear-gradient(110deg, #163964, #315987);
+}
+.access form small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 32px 0 0;
+  color: #677b94;
+  font-size: 12px;
+}
+.access form p[role="alert"] {
+  font-size: 13px;
+  color: #992f40;
+  margin: 16px 0 0;
+}
+@media (min-width: 1001px) and (max-height: 900px) {
+  .shell {
+    --gap: 10px;
+  }
+  .shell aside {
+    padding-block: 18px;
+  }
+  .toolbar {
+    padding-block: 10px;
+  }
+  .work {
+    padding-block: 16px;
+  }
+  .work > header {
+    margin-bottom: 14px;
+  }
+  .work header h1 {
+    font-size: 30px;
+  }
+  .metrics button,
+  .board section {
+    padding: 14px 16px;
+  }
+  .metrics strong {
+    font-size: 38px;
+  }
+  .board .clock {
+    min-height: 132px;
+  }
+  .recent button:not(.link),
+  .ticket {
+    min-height: 44px;
+  }
+  .meter {
+    max-width: 232px;
+  }
+  .meter b {
+    font-size: 34px;
+  }
+  .queue > div {
+    min-height: 0;
+    max-height: 180px;
+  }
+}
+@media (min-width: 1001px) and (max-height: 760px) {
+  .work {
+    padding-block: 11px;
+  }
+  .toolbar {
+    padding-block: 7px;
+  }
+  .hero p {
+    margin-top: 2px;
+  }
+  .work > header {
+    margin-bottom: 10px;
+  }
+  .metrics button,
+  .board section {
+    padding: 10px 14px;
+  }
+  .metrics strong {
+    font-size: 32px;
+  }
+  .metrics span,
+  .board h2 {
+    font-size: 14px;
+  }
+  .bars {
+    min-height: 100px;
+  }
+  .attention {
+    gap: 5px;
+  }
+  .recent button:not(.link),
+  .ticket {
+    min-height: 40px;
+  }
+  .board .clock {
+    min-height: 108px;
+  }
+  .queue > div {
+    max-height: 164px;
+  }
+  .meter {
+    max-width: 191px;
+    margin: 7px auto;
+  }
+  .rail {
+    padding: 12px;
+  }
+  .rail strong {
+    margin-top: 4px;
+  }
+  .rail button {
+    margin-top: 12px;
+  }
+  aside > small {
+    margin-top: 22px;
+  }
+  nav button {
+    padding-block: 9px;
+  }
+}
+@media (max-width: 1000px) {
+  .shell aside {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .toolbar {
+    padding-block: 10px;
+  }
+}
+@media (max-width: 780px) {
+  .access {
+    grid-template-columns: 100%;
+    grid-template-rows: auto 1fr;
+  }
+  .scene {
+    min-height: 164px;
+    display: block;
+  }
+  .sceneCopy {
+    padding: 30px 6%;
+  }
+  .sceneCopy h1 {
+    font-size: clamp(28px, 6vw, 38px);
+    margin-top: 14px;
+  }
+  .sceneCopy span {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .sceneCopy span:before {
+    width: 17px;
+  }
+  .depot {
+    position: absolute;
+    width: 56%;
+    right: -3%;
+    bottom: 0;
+    mask-image: linear-gradient(90deg, transparent, black 16%);
+  }
+  .signin {
+    padding: 34px 7%;
+  }
+  .wordmark {
+    width: 175px;
+    margin-bottom: 26px;
+  }
+  .access form p {
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+  .credential input {
+    font-size: 16px;
+  }
+  .access form small {
+    margin-top: 24px;
+    font-size: 11px;
+  }
+  .work {
+    padding: 12px;
+  }
+}
+@media (min-width: 781px) and (max-height: 700px) {
+  .signin {
+    padding-block: 24px;
+  }
+  .wordmark {
+    margin-bottom: 24px;
+    width: 184px;
+  }
+  .sceneCopy {
+    padding-top: 7vh;
+  }
+  .access form small {
+    margin-top: 20px;
+  }
+}
+@media (min-width:781px) and (min-aspect-ratio: 19/10) {
+  .sceneCopy { padding-top: 6vh; }
+  .sceneCopy h1 { margin-top: 2.5vh; }
+  .scene .depot { margin-top: -8%; }
+}
+@media (min-width:781px) and (min-aspect-ratio: 23/10) {
+  .scene .depot { position:absolute; bottom:0; left:0; height:65%; width:100%; }
+}

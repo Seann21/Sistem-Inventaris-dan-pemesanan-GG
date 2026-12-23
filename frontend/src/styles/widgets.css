@@ -1,0 +1,477 @@
+.shell .accountButton b {
+  font-size: 14px;
+  letter-spacing: -0.03em;
+}
+.shell .accountButton span {
+  font-weight: 650;
+  line-height: 1.4;
+}
+.shell .accountButton small {
+  margin-top: 1px;
+  font-size: 12px;
+  color: #63758c;
+}
+.shell .lower {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+.widgetTitle,
+.widgetTitle > div,
+.chartKey,
+.chartFoot,
+.chartPager,
+.orderRow,
+.stockDetail {
+  display: flex;
+  align-items: center;
+}
+.widgetTitle,
+.chartFoot {
+  justify-content: space-between;
+  gap: 8px;
+}
+.widgetTitle > div {
+  gap: 6px;
+}
+.shell .widgetTitle h2 {
+  justify-content: flex-start;
+  gap: 7px;
+  line-height: 1.25;
+}
+.widgetTitle h2 b {
+  font-size: 11px;
+  letter-spacing: 0;
+  display: inline-grid;
+  place-items: center;
+  background: #e9eff7;
+  color: #34587c;
+  border-radius: 7px;
+  min-width: 22px;
+  height: 21px;
+  padding: 0 5px;
+}
+.shell .widgetTitle select,
+.widgetTitle .csvAction,
+.chartPager button {
+  height: 31px;
+  background: #fff;
+  color: #395473;
+  border: 1px solid #d8e2ef;
+  border-radius: 9px;
+  padding: 0 7px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.widgetTitle select:hover,
+.widgetTitle .csvAction:hover,
+.chartPager button:hover {
+  background: #edf3fa;
+}
+.chartKey {
+  font-size: 11px;
+  color: #536985;
+  gap: 14px;
+  margin-top: 7px;
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.chartKey span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.chartKey span:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: #426fa8;
+}
+.chartKey span:nth-child(2):before {
+  background: #e7a33b;
+}
+.chartKey span:nth-child(3):before {
+  width: 16px;
+  border-top: 2px dashed #8696ab;
+  height: 0;
+  border-radius: 0;
+  background: none;
+}
+.stockPlot {
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+  min-height: 100px;
+  margin: 21px 2px 28px 40px;
+  position: relative;
+  isolation: isolate;
+}
+.gridline,
+.limitLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-bottom: 1px solid #e6ecf4;
+  z-index: -1;
+  pointer-events: none;
+}
+.limitLine {
+  border-bottom: 1.5px dashed #788fa8;
+}
+.gridline small {
+  position: absolute;
+  transform: translateY(-50%);
+  right: calc(100% + 7px);
+  font-size: 10px;
+  color: #70859f;
+}
+.shell .stockPlot button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border-radius: 6px;
+  align-items: end;
+  justify-content: center;
+  background: none;
+}
+.stockPlot button:hover {
+  background: #476e9f09;
+}
+.stockPlot i {
+  display: block;
+  position: relative;
+  width: 58%;
+  max-width: 48px;
+  background: linear-gradient(180deg, #4378b4, #9cbce0);
+  border-radius: 7px 7px 1px 1px;
+  font-style: normal;
+}
+.stockPlot .below i {
+  background: linear-gradient(180deg, #de9024, #f8d799);
+}
+.stockPlot button[aria-pressed="true"] i {
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 3px #678cb7;
+}
+.stockPlot button.below[aria-pressed="true"] i {
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 3px #dfa34e;
+}
+.stockPlot button[aria-pressed="true"] span {
+  color: #183e6b;
+  font-weight: 750;
+}
+.stockPlot strong,
+.stockPlot button span {
+  font-size: 11px;
+  color: #465f7e;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 550;
+  line-height: 1.25;
+}
+.stockPlot strong {
+  bottom: calc(100% + 5px);
+  font-size: 10px;
+  padding: 0 2px;
+  background: #ffffffeb;
+  border-radius: 4px;
+}
+.stockPlot .below strong {
+  color: #965a08;
+}
+.stockPlot button span {
+  top: calc(100% + 6px);
+  white-space: nowrap;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.chartFoot {
+  border-top: 1px solid #e6ecf4;
+  padding-top: 6px;
+}
+.chartPager {
+  gap: 5px;
+}
+.shell .stockDetail {
+  padding: 0;
+  gap: 8px;
+  min-height: 26px;
+  border-radius: 6px;
+  background: none;
+  color: #214a79;
+  min-width: 0;
+  font-size: 12px;
+  text-align: left;
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.stockDetail span {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.stockDetail small {
+  font-size: 11.5px;
+}
+.stockDetail:hover span {
+  text-decoration: underline;
+}
+.orderQueue .widgetTitle {
+  padding-bottom: 9px;
+  border-bottom: 1px solid #e6ecf4;
+}
+.orderRows {
+  overflow: auto;
+  max-height: clamp(212px, 25vh, 330px);
+  scrollbar-width: thin;
+  scrollbar-color: #ccdaea transparent;
+}
+.orderRow {
+  gap: 10px;
+  min-height: 53px;
+  padding: 6px 0;
+}
+.orderRow + .orderRow {
+  border-top: 1px solid #edf1f6;
+}
+.orderRow > i {
+  flex: none;
+  width: 33px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+.partner {
+  flex: 1;
+  min-width: 0;
+}
+.partner strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 620;
+  overflow-wrap: anywhere;
+}
+.partner small {
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.partner small span {
+  margin-inline: 5px;
+}
+.orderRow button {
+  font-size: 12px;
+  border-radius: 9px;
+}
+.processOrder {
+  min-width: 67px;
+  padding: 8px 10px;
+}
+.orderRow.incoming i,
+.incoming .processOrder {
+  color: #26568b;
+  background: #e8f1fd;
+}
+.orderRow.outgoing i,
+.outgoing .processOrder {
+  color: #87510b;
+  background: #fff2d8;
+}
+.cancelOrder {
+  padding: 7px;
+  color: #72839a;
+  background: transparent;
+}
+.cancelOrder:hover,
+.cancelOrder:focus-visible {
+  background: #fff0f0;
+  color: #a63643;
+}
+.queueEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 36px 12px;
+  color: #617891;
+}
+@media (min-width: 1001px) and (max-height: 900px) {
+  .shell .leftstack {
+    grid-template-rows: 1fr auto;
+  }
+  .orderRow {
+    min-height: 49px;
+    padding: 5px 0;
+  }
+  .orderRows {
+    max-height: 200px;
+  }
+  .stockPlot {
+    min-height: 90px;
+  }
+}
+@media (min-width: 1001px) and (max-height: 760px) {
+  .shell .balanceChart,
+  .shell .orderQueue {
+    padding-block: 9px;
+  }
+  .stockPlot {
+    min-height: 74px;
+    margin-block: 16px 24px;
+  }
+  .chartKey {
+    margin-top: 3px;
+  }
+  .chartFoot {
+    padding-top: 3px;
+  }
+  .orderRow {
+    min-height: 42px;
+    padding: 2px 0;
+  }
+  .orderRows {
+    max-height: 172px;
+  }
+  .orderQueue .widgetTitle {
+    padding-bottom: 6px;
+  }
+  .shell .widgetTitle select,
+  .widgetTitle .csvAction {
+    height: 28px;
+  }
+  .shell .stockDetail {
+    min-height: 22px;
+  }
+}
+@media (max-width: 1000px) {
+  .shell .lower {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+  .shell .widgetTitle select,
+  .chartPager button,
+  .shell .orderRow button,
+  .widgetTitle .csvAction {
+    min-height: 44px;
+  }
+  .orderRows {
+    max-height: none;
+    overflow: visible;
+  }
+  .orderRow {
+    min-height: 62px;
+    gap: 7px;
+  }
+  .partner strong {
+    font-size: 14px;
+  }
+  .stockPlot {
+    min-height: 144px;
+  }
+}
+@media (max-width: 740px) {
+  .shell .lower {
+    grid-template-columns: 1fr;
+  }
+  .shell .widgetTitle h2 {
+    font-size: 15px;
+  }
+  .shell .widgetTitle {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .shell .widgetTitle select {
+    font-size: 12px;
+  }
+  .shell .orderRow {
+    gap: 6px;
+  }
+  .chartKey {
+    font-size: 10px;
+    gap: 9px;
+  }
+  .chartKey span {
+    gap: 4px;
+  }
+  .shell .stockDetail {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3px 6px;
+    justify-content: start;
+  }
+  .stockDetail small {
+    grid-column: 1;
+  }
+  .stockDetail svg {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .stockPlot {
+    margin-top: 23px;
+  }
+}
+@media (max-width: 420px) {
+  .orderRow > i {
+    display: none;
+  }
+  .shell .widgetTitle select {
+    padding-inline: 4px;
+  }
+  .partner small {
+    font-size: 11px;
+  }
+  .shell .chartKey {
+    row-gap: 4px;
+  }
+  .chartKey span:nth-child(3):before {
+    width: 10px;
+  }
+  .shell .widgetTitle h2 {
+    font-size: 14px;
+  }
+}
+@media (max-width: 355px) {
+  .orderQueue .widgetTitle h2 {
+    width: 100%;
+  }
+  .orderQueue .widgetTitle > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .chartKey span:nth-child(3) {
+    width: 100%;
+  }
+  .processOrder {
+    min-width: 56px;
+    padding-inline: 7px;
+  }
+}
+@media (min-width: 1001px) and (max-height: 860px) {
+  .shell .metrics button {
+    padding-block: 10px;
+    gap: 1px;
+  }
+  .shell .hero p {
+    display: none;
+  }
+  .shell .metrics strong {
+    line-height: 1.1;
+  }
+  .shell .hero button {
+    padding-block: 10px;
+  }
+}
+@media (min-width: 1001px) and (max-height: 710px) {
+  .shell .metrics button {
+    padding-block: 8px;
+  }
+  .shell .work {
+    padding-block: 11px;
+  }
+  .shell .work > .hero {
+    margin-bottom: 11px;
+  }
+}

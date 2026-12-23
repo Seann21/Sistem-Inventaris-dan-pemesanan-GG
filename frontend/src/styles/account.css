@@ -1,0 +1,260 @@
+@media (min-width: 1001px) {
+  .shell:not(.folded) {
+    --rail: clamp(230px, 17vw, 264px);
+  }
+  #navigation .navBrand {
+    padding: 0;
+    gap: 4px;
+  }
+  #navigation .brand strong {
+    font-size: 16px;
+  }
+  #navigation .toggleNav {
+    background: transparent;
+    color: #425d7c;
+    min-width: 40px;
+    padding: 0;
+    height: 42px;
+    border-radius: 10px;
+  }
+  #navigation .toggleNav:hover {
+    background: #eaf0f7;
+  }
+  .folded #navigation .navBrand {
+    flex-direction: column;
+    gap: 12px;
+    min-height: auto;
+  }
+  .folded #navigation .brand {
+    margin-top: 8px;
+  }
+  .folded #navigation {
+    gap: 12px;
+  }
+}
+.account {
+  position: relative;
+  flex: none;
+}
+.toolbar .accountButton {
+  display: flex;
+  align-items: center;
+  padding: 2px 6px;
+  gap: 10px;
+  text-align: left;
+  border-radius: 13px;
+}
+.accountButton b {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: #204770;
+  background: #dce7f4;
+  border-radius: 50%;
+  font-size: 18px;
+}
+.accountButton span {
+  font-size: 14px;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.accountButton svg {
+  color: #556c84;
+}
+.accountButton[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.accountList,
+.profileSaved {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  padding: 7px;
+  background: white;
+  border: 1px solid #dfe6ef;
+  border-radius: 16px;
+  width: min(256px, 88vw);
+  box-shadow: 0 12px 36px #132e531f;
+  z-index: 8;
+}
+.accountList > div {
+  padding: 9px 12px 13px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid #e4ebf4;
+  overflow-wrap: anywhere;
+}
+.accountList small {
+  margin-top: 3px;
+}
+.toolbar .accountList button {
+  justify-content: flex-start;
+  min-height: 44px;
+  width: 100%;
+  border-radius: 10px;
+  gap: 12px;
+  color: #274568;
+}
+.toolbar .accountList button:hover {
+  background: #edf3fa;
+}
+.toolbar .accountList button:last-child {
+  color: #9c3543;
+}
+.profileSaved {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  width: max-content;
+  color: #184570;
+}
+.account + dialog form > small {
+  margin-top: 14px;
+  line-height: 1.6;
+}
+.account + dialog form > p {
+  margin-bottom: 10px;
+}
+.signin .wordmark {
+  margin-bottom: 24px;
+}
+.signin form p {
+  margin-bottom: 18px;
+}
+.signin form .loginNotice {
+  background: #e8f1fe;
+  border-radius: 10px;
+  padding: 10px;
+  color: #254569;
+  font-size: 13px;
+}
+.signin .demos {
+  margin-top: 23px;
+  border-top: 1px solid #d7e1ee;
+  padding-top: 17px;
+}
+.signin .demos > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.signin .demos small {
+  margin: 0;
+}
+.signin .demos button {
+  width: 100%;
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1.08fr 0.65fr 1.2fr auto;
+  text-align: left;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  background: #edf2f8;
+  color: #25466c;
+  border: 1px solid #dae4f0;
+  border-radius: 11px;
+}
+.demos code {
+  font:
+    500 13px ui-monospace,
+    Consolas,
+    monospace;
+  color: #344e6b;
+}
+@media (max-width: 740px) {
+  .toolbar .accountButton {
+    gap: 0;
+    padding: 0;
+    justify-content: center;
+  }
+  .accountButton span,
+  .accountButton > svg {
+    display: none;
+  }
+  .toolbar .accountButton b {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+  .accountList {
+    right: 0;
+  }
+}
+@media (max-width: 480px) {
+  .signin {
+    padding: 23px 6%;
+  }
+  .signin .wordmark {
+    width: 150px;
+    margin-bottom: 16px;
+  }
+  .signin form label {
+    margin-top: 14px;
+  }
+  .signin .enter {
+    margin-top: 20px;
+    height: 48px;
+  }
+  .signin .demos {
+    padding-top: 12px;
+    margin-top: 15px;
+  }
+  .signin .demos button {
+    font-size: 12px;
+    padding: 9px 8px;
+    gap: 4px;
+  }
+  .demos code {
+    font-size: 12px;
+  }
+  .access .credential input {
+    height: 46px;
+  }
+  .sceneCopy {
+    padding: 22px 6%;
+  }
+  .scene {
+    min-height: 142px;
+  }
+}
+@media (min-width: 781px) and (max-height: 790px) {
+  .signin {
+    padding-block: 16px;
+  }
+  .signin .wordmark {
+    margin-bottom: 15px;
+    width: 176px;
+  }
+  .signin form label {
+    margin-top: 12px;
+  }
+  .signin .enter {
+    margin-top: 20px;
+    height: 48px;
+  }
+  .signin .credential input {
+    height: 46px;
+  }
+  .signin .demos {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .shell .toolbar {
+    gap: 5px;
+  }
+  .signin .demos button {
+    grid-template-columns: 1fr 0.65fr 1.2fr;
+  }
+  .demos button svg {
+    display: none;
+  }
+}

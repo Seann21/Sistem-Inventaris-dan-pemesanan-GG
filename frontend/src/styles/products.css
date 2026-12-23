@@ -1,0 +1,97 @@
+.productActions,
+.productSummary,
+.stockWarning {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.productActions {
+  flex-wrap: wrap;
+}
+.sheet td .productActions button {
+  font-size: 12px;
+  padding: 8px 10px;
+  gap: 6px;
+  min-height: 36px;
+}
+.sheet .productActions .removeProduct {
+  color: #a73547;
+  border-color: #f1ccd2;
+  background: #fffafa;
+}
+.productSummary {
+  justify-content: space-between;
+  padding: 15px 16px;
+  border-radius: 13px;
+  background: #edf3fb;
+  color: #183d64;
+  overflow-wrap: anywhere;
+  margin: 0 0 20px;
+}
+.productSummary > div:last-child {
+  text-align: right;
+  flex: none;
+  max-width: 48%;
+}
+.productSummary small {
+  font-size: 12px;
+  color: #546e8f;
+}
+.deleteInfo p {
+  margin-bottom: 13px;
+}
+.stockWarning {
+  align-items: flex-start;
+  gap: 9px;
+  color: #83551a;
+  background: #fff5e3;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+}
+.stockWarning svg {
+  flex: none;
+}
+.productForm .editHint {
+  display: block;
+  margin-top: 16px;
+  line-height: 1.55;
+}
+.productForm :disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+@media (min-width: 1001px) and (max-width: 1200px),
+  (min-width: 681px) and (max-width: 940px) {
+  .productActions {
+    gap: 5px;
+  }
+  .sheet td .productActions button {
+    padding: 7px;
+  }
+  .sheet td .productActions button svg {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .sheet td .productActions button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 680px) {
+  .productActions {
+    gap: 6px;
+  }
+  .sheet td .productActions button {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 5px;
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+@media (max-width: 360px) {
+  .sheet td .productActions button svg {
+    display: none;
+  }
+}

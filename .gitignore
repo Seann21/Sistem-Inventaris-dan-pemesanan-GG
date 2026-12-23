@@ -1,0 +1,51 @@
+# Local database, dumps and credentials
+/.local/
+/data/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.sql.gz
+*.dump
+/src/main/resources/application-local.*
+/src/main/resources/application-secrets.*
+
+# Maven and Java
+target/
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# Frontend builds and browser tests
+node_modules/
+dist/
+.vite/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# Local capture scripts, screenshots and Remotion workspace
+/frontend/local-tools/
+/review-video/
+/docs/video/
+/docs/local/
+/docs/*.png
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp

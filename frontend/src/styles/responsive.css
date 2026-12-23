@@ -1,0 +1,681 @@
+/* Navigation and page spacing */
+.shell {
+  --gap: clamp(14px, 1.1vw, 22px);
+  --gutter: clamp(18px, 1.8vw, 36px);
+  --rail: clamp(208px, 16vw, 248px);
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+}
+.shell.folded {
+  --rail: 78px;
+}
+.shell #navigation {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
+  gap: 24px;
+  margin: 0;
+  background: white;
+  color: var(--ink);
+}
+.navBrand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 5px;
+}
+#navigation .brand {
+  margin: 0;
+}
+#navigation .brand strong {
+  font-size: 17px;
+}
+#navigation nav {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 0;
+  overflow: visible;
+}
+#navigation nav button,
+#navigation footer button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 13px;
+  min-height: 46px;
+  width: 100%;
+  margin: 0;
+  padding: 11px 14px;
+  font-size: 14px;
+  flex: none;
+  border-radius: 11px;
+}
+#navigation nav svg {
+  display: block;
+}
+#navigation nav .active:before {
+  display: none;
+}
+#navigation footer {
+  display: block;
+  position: static;
+  margin: auto 0 0;
+  border-top: 1px solid var(--line);
+  padding: 12px 0 0;
+}
+#navigation footer button:hover,
+.closeNav:hover {
+  background: #eff4f9;
+}
+.folded #navigation {
+  padding-inline: 10px;
+}
+.folded #navigation .navBrand,
+.folded #navigation nav button,
+.folded #navigation footer button {
+  justify-content: center;
+}
+.folded .navBrand strong {
+  display: none;
+}
+.shell .toolbar {
+  display: flex;
+  padding: 12px var(--gutter);
+  gap: 14px;
+  background: white;
+}
+.shell .toolbar .toggleNav,
+.closeNav {
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #254564;
+  border-radius: 11px;
+  padding: 8px;
+  gap: 7px;
+  min-width: 44px;
+  height: 44px;
+}
+.shell .toolbar .toggleNav:hover {
+  background: #eaf0f7;
+}
+.toolbar .lookup,
+.toolbar > button[title="Muat ulang data"] {
+  background: #f0f4f9;
+}
+.toolbar .lookup {
+  width: min(440px, 48%);
+  height: 44px;
+  padding: 0 15px;
+}
+.toolbar kbd {
+  background: white;
+  border: 1px solid var(--line);
+}
+.toolbar .results {
+  max-height: 55dvh;
+  overflow: auto;
+}
+.toolbar .results button {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.toolbar .results small {
+  white-space: nowrap;
+}
+.shell .work {
+  padding: var(--gutter);
+  min-width: 0;
+}
+.shell .work > header {
+  margin-bottom: var(--gap);
+}
+.shell .rightstack {
+  display: flex;
+  flex-direction: column;
+}
+.shell .recent {
+  flex: 1;
+  gap: 6px;
+}
+.shell .recent button:not(.link) {
+  min-height: 44px;
+}
+.shell .recent button:not(.link):hover,
+.stocklink:hover {
+  background: #f4f7fa;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.shell .ticket > div,
+.shell .recent button > div {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.shell .queue > div {
+  overscroll-behavior: auto;
+}
+button:active:not(:disabled) {
+  filter: brightness(0.9);
+}
+.sheet td .entry strong {
+  min-width: 0;
+}
+.sheet .entry b {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.sheet .entity > div {
+  min-width: 0;
+}
+@media (min-width: 1001px) and (max-height: 900px) {
+  .shell {
+    --gap: 16px;
+  }
+  .shell .toolbar {
+    padding-block: 9px;
+  }
+  .shell .work {
+    padding-block: 18px;
+  }
+  .shell .leftstack {
+    grid-template-rows: auto auto;
+  }
+}
+@media (min-width: 1001px) and (max-height: 760px) {
+  .shell {
+    --gap: 14px;
+  }
+  .shell .toolbar {
+    padding-block: 6px;
+  }
+  .shell .work {
+    padding-block: 14px;
+  }
+  .shell .board .recent {
+    gap: 2px;
+  }
+  .shell .recent button:not(.link) {
+    min-height: 38px;
+  }
+  .shell .ticket {
+    min-height: 39px;
+  }
+  .shell .queue > div {
+    max-height: 158px;
+  }
+  .shell .chart .bars {
+    min-height: 92px;
+  }
+  .shell .attention {
+    gap: 3px;
+  }
+  .shell .meter {
+    max-width: 186px;
+  }
+}
+.drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  width: min(314px, 88vw);
+  max-width: none;
+  max-height: none;
+  height: 100dvh;
+  padding: 0;
+  border: none;
+  color: var(--ink);
+  background: white;
+  box-shadow: 10px 0 40px #122d5026;
+}
+.drawer::backdrop {
+  background: #10243e69;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drawer[open] {
+    animation: openMenu 0.19s ease-out;
+  }
+  @keyframes openMenu {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+}
+@media (max-width: 1000px) {
+  .shell {
+    --gap: 14px;
+    --gutter: 18px;
+    display: block;
+  }
+  .shell #navigation {
+    padding: max(12px, env(safe-area-inset-top)) 14px
+      max(14px, env(safe-area-inset-bottom));
+    gap: 16px;
+  }
+  #navigation .navBrand {
+    padding: 0 0 0 8px;
+  }
+  #navigation nav button,
+  #navigation footer button {
+    font-size: 16px;
+    min-height: 48px;
+  }
+  .shell .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    gap: 10px;
+    padding: 8px var(--gutter);
+  }
+  .shell .toolbar .toggleNav {
+    padding-inline: 4px;
+    font-size: 14px;
+  }
+  .shell .toolbar .lookup {
+    flex: 1;
+    min-width: 0;
+  }
+  .shell .toolbar .lookup input,
+  .shell .queryTools input {
+    font-size: 16px;
+  }
+  .shell .lookup kbd {
+    display: none;
+  }
+  .shell .toolbar .results {
+    width: 100%;
+  }
+  .shell button:not(.bars button),
+  .shell input,
+  .shell select,
+  .signin button,
+  .signin input {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .shell input {
+    min-width: 0;
+  }
+  .shell .toolbar .lookup input {
+    min-width: 0;
+    width: 100%;
+    min-height: 40px;
+  }
+  .shell .toolbar > button[title="Muat ulang data"] {
+    display: flex;
+    align-items: center;
+  }
+  .work .sheet td button,
+  .work .sheet .listFoot button,
+  .board .ticket button,
+  .work .switches button,
+  .work .board button.link,
+  .shell dialog button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .work .sheet .listFoot button {
+    justify-content: center;
+  }
+  .board .ticket {
+    padding: 6px 0;
+  }
+  .board .ticket + .ticket {
+    border-top: 1px solid var(--line);
+  }
+  .board .ticket .cancel {
+    border-radius: 12px;
+    background: #f2f5f9;
+  }
+  .shell .queue > div {
+    max-height: none;
+    overflow: visible;
+  }
+  .shell .recent {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 22px;
+  }
+  .shell .recent button > div,
+  .shell .ticket > div {
+    font-size: 14px;
+  }
+  .shell .ticket small,
+  .shell .recent small {
+    font-size: 12px;
+  }
+  .shell .work > header {
+    gap: 10px;
+  }
+  .switches {
+    gap: 5px;
+  }
+  .work .sheet td .actions {
+    gap: 8px;
+  }
+  .shell .leftstack {
+    grid-template-rows: auto auto;
+  }
+  .shell :is(input, select) {
+    font-size: 16px;
+  }
+  .shell .listTools {
+    gap: 12px;
+  }
+  .shell .people .sheet .actions {
+    flex-wrap: wrap;
+  }
+  .access .credential button {
+    min-width: 44px;
+  }
+}
+@media (min-width: 741px) and (max-width: 1000px) {
+  .shell .lower {
+    grid-template-columns: 1.4fr 1fr;
+  }
+  .shell .metrics span {
+    font-size: 14px;
+  }
+  .shell .metrics small {
+    font-size: 11px;
+  }
+  .shell .board section {
+    padding: 16px;
+  }
+  .shell .chart .bars {
+    min-height: 150px;
+  }
+  .shell .gauge {
+    justify-content: start;
+    gap: 18px;
+  }
+}
+@media (max-width: 740px) {
+  .shell {
+    --gap: 14px;
+    --gutter: clamp(12px, 4vw, 19px);
+  }
+  .shell .toolbar {
+    gap: 9px;
+    padding-block: 8px;
+  }
+  .shell .toolbar .identity {
+    display: none;
+  }
+  .shell .toolbar .lookup {
+    position: static;
+    padding-inline: 12px;
+  }
+  .shell .toolbar .results {
+    left: var(--gutter);
+    right: var(--gutter);
+    top: calc(100% + 4px);
+    width: auto;
+  }
+  .shell .toolbar .lookup input::placeholder,
+  .queryTools input::placeholder {
+    font-size: 13px;
+  }
+  .work header h1 {
+    font-size: clamp(24px, 6.5vw, 32px);
+  }
+  .work > header p {
+    font-size: 13px;
+    margin-top: 5px;
+  }
+  .shell .work > header > div {
+    flex-basis: 100%;
+  }
+  .work > header button {
+    font-size: 13px;
+    padding-inline: 16px;
+  }
+  .work > header.hero button {
+    flex: 1;
+    white-space: nowrap;
+    padding-inline: 6px;
+    gap: 5px;
+  }
+  .work > header.hero button:only-of-type {
+    flex: none;
+    padding-inline: 15px;
+  }
+  .shell .work {
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+  .shell .metrics {
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shell .metrics button {
+    gap: 6px;
+    padding: 14px;
+  }
+  .shell .metrics button span {
+    font-size: 14px;
+  }
+  .shell .metrics small {
+    font-size: 11px;
+  }
+  .shell .metrics small svg {
+    display: none;
+  }
+  .shell .board section {
+    padding: 16px;
+  }
+  .shell .board h2 {
+    font-size: 17px;
+  }
+  .shell .board .chart small {
+    font-size: 12px;
+  }
+  .shell .queue > div {
+    margin-top: 3px;
+  }
+  .shell .board .ticket {
+    gap: 7px;
+  }
+  .shell .board .ticket button {
+    font-size: 13px;
+    border-radius: 10px;
+  }
+  .shell .board .ticket .cancel {
+    color: #8c3e4e;
+  }
+  .shell .stocklink {
+    gap: 8px;
+  }
+  .shell .stocklink small {
+    flex: none;
+  }
+  .shell .board .recent {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .shell .board .recent button:not(.link) {
+    gap: 12px;
+  }
+  .shell .board .recent button > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .shell .board .recent small {
+    max-width: 50%;
+    text-align: right;
+  }
+  .shell .board .recent button:nth-of-type(n + 6) {
+    display: none;
+  }
+  .shell .listFoot {
+    gap: 8px;
+  }
+  .work .sheet .entity strong {
+    font-size: 15px;
+  }
+  .work .sheet tbody tr td {
+    font-size: 14px;
+  }
+  .work .sheet tbody tr td:before,
+  .work .sheet small {
+    font-size: 12px;
+  }
+  .work .sheet tbody tr td .actions button:first-child {
+    padding-inline: 16px;
+  }
+  .shell .work .sheet .switches button {
+    font-size: 12px;
+  }
+  .shell .work .sheet tbody tr {
+    padding: 17px;
+    gap: 14px;
+  }
+  .shell .sheet .entity {
+    min-width: 0;
+  }
+  .shell .people .sheet .actions button {
+    flex: 1 1 auto;
+  }
+  .shell dialog.editor,
+  .shell .people dialog {
+    max-height: 94dvh;
+    overscroll-behavior: contain;
+  }
+  .shell dialog .formActions {
+    gap: 10px;
+    position: sticky;
+    bottom: 0;
+    background: white;
+    padding: 12px 0;
+    margin: 16px 0 0;
+  }
+  .shell dialog .formActions button {
+    flex: 1;
+  }
+  .shell dialog .line {
+    padding: 12px;
+  }
+  .shell dialog .entry {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .shell .work .sheet .queryTools {
+    flex-basis: 100%;
+  }
+  .shell .board .chart .bars {
+    gap: 5px;
+  }
+  .shell .bars button {
+    border-radius: 0;
+  }
+  .shell .bars i {
+    max-width: 58px;
+  }
+  .shell .bars small {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 420px) {
+  .shell .board .ticket i {
+    display: none;
+  }
+  .shell .board section {
+    padding: 14px;
+  }
+
+  .shell .metrics small {
+    font-size: 11px;
+  }
+  .work .sheet .entry {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .work .sheet .entry b {
+    padding: 4px 6px;
+  }
+}
+@media (max-width: 365px) {
+  .work > header.hero button {
+    font-size: 12px;
+  }
+  .work > header.hero button svg,
+  .shell .metrics span svg {
+    display: none;
+  }
+  .shell .board .ticket {
+    gap: 4px;
+  }
+  .shell .board .ticket button {
+    padding-inline: 7px;
+  }
+  .shell .work .sheet tbody tr {
+    padding: 13px;
+  }
+  .shell .metrics button {
+    padding: 12px;
+  }
+  .shell .metrics span {
+    font-size: 13px;
+  }
+  .shell .board .chart .bars {
+    gap: 3px;
+  }
+  .shell .board .chart .bars small {
+    font-size: 10px;
+  }
+  .shell .board .chart .bars em {
+    font-size: 9px;
+  }
+  .shell .work .people .actions button {
+    white-space: normal;
+  }
+  .shell .work .sheet .switches button {
+    font-size: 11px;
+  }
+  .shell .work .sheet .queryTools .plain {
+    padding-inline: 10px;
+  }
+  .shell .stocklink {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .sceneCopy span {
+    font-size: 11px;
+  }
+}
+.shell .lookup input {
+  background: transparent;
+  border-radius: 0;
+}
+.shell .toolbar .lookup:focus-within {
+  box-shadow: 0 0 0 2px #85a9d0;
+}
+@media (max-width: 740px) {
+  .shell .board .chart .link {
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+  .shell .toolbar .lookup {
+    gap: 8px;
+  }
+  .shell .toolbar .lookup input::placeholder {
+    font-size: 14px;
+  }
+  .shell .work .queryTools input::placeholder {
+    font-size: 13px;
+  }
+}
